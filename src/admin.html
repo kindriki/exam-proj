@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Команды · Спортивная лига</title>
+  <link rel="stylesheet" href="./css/input.css">
+  <script type="module" src="./js/admin.js"></script>
+</head>
+<body>
+  <main class="max-w-7xl mx-auto">
+    <header class="panel flex items-center justify-between gap-3 mb-5">
+      <h1>Спортивная лига</h1>
+      <button id="logout" class="outline-btn">Выйти</button>
+    </header>
+    <p id="message" role="status">Проверка доступа…</p>
+    <section hidden class="grid gap-5 lg:grid-cols-[34%_1fr]">
+      <form class="panel flex flex-col gap-6 text-center">
+        <h2 id="title">Новая команда</h2>
+        <div class="grid gap-4">
+          <label>Название
+            <input name="name" required placeholder="Сибирь">
+          </label>
+          <label>Город
+            <input name="city" required placeholder="Новосибирск">
+          </label>
+          <label>Тренер
+            <input name="coach" required placeholder="Иван Петров">
+          </label>
+          <label>Количество очков
+            <input name="points" type="number" min="0" step="1" required>
+          </label>
+        </div>
+        <div class="grid mt-auto gap-3">
+          <button type="submit" class="primary">Добавить</button>
+          <button type="button" class="link" id="cancel" hidden>Отмена</button>
+        </div>
+      </form>
+      <div class="panel min-w-0">
+        <h2 class="mb-5">Турнирная таблица</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr>
+                <th>Название</th><th>Город</th><th>Тренер</th>
+                <th>Очки</th><th>Действия</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
