@@ -1,0 +1,35 @@
+{
+  "name": "exam-proj",
+  "version": "1.0.0",
+  "description": "приложение",
+  "main": "server.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prestart": "npm run build",
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kindriki/exam-proj.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/kindriki/exam-proj/issues"
+  },
+  "homepage": "https://github.com/kindriki/exam-proj#readme",
+  "dependencies": {
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "express": "^5.3.0",
+    "firebase": "^13.5.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.5"
+  }
+}
