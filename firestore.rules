@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    match /users/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email', 'role'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'user';
+    }
+
+    function validTeam() {
+      let t = request.resource.data;
+      return t.keys().hasOnly(['name', 'city', 'coach', 'points'])
+        && t.name is string && t.name.size() > 0
+        && t.city is string && t.city.size() > 0
+        && t.coach is string && t.coach.size() > 0
+        && t.points is int && t.points >= 0;
+    }
+
+    match /teams/{id} {
+      allow read, delete: if admin();
+      allow create, update: if admin() && validTeam();
+    }
+  }
+}

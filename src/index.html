@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход · Спортивная лига</title>
+  <link rel="stylesheet" href="./css/input.css">
+  <script type="module" src="./js/auth.js"></script>
+</head>
+<body class="grid min-h-screen place-items-center">
+  <main class="panel w-full max-w-md">
+    <div class="brand"><b>18</b> Спортивная лига</div>
+    <h1 id="title" class="mt-7">Вход</h1>
+    <form id="login-form" method="post" class="grid gap-4 mt-5">
+      <label>Электронная почта
+        <input type="email" name="email" required autocomplete="email"
+               placeholder="name@example.com" pattern=".+@.+\..+">
+      </label>
+      <div class="relative">
+        <label>Пароль
+          <input type="password" name="password" minlength="6" required
+                 placeholder="Минимум 6 символов" autocomplete="current-password">
+        </label>
+        <button type="button" class="link absolute right-3 bottom-3"
+                id="show">Показать</button>
+      </div>
+      <p id="message" role="status"></p>
+      <button type="submit" class="primary" disabled>Войти</button>
+      <a class="link text-center underline" href="./register.html">Регистрация</a>
+    </form>
+  </main>
+</body>
+</html>

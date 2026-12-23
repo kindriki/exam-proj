@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0f3d91;
+  --color-accent: #16a34a;
+  --color-bg: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-danger: #dc2626;
+
+  --font-main: "Montserrat", sans-serif;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("@fontsource-variable/montserrat/files/montserrat-cyrillic-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0400-04FF;
+}
+
+body { @apply bg-bg font-main text-text p-4 sm:p-7; }
+.panel { @apply bg-surface border border-primary/20 rounded-3xl p-5 sm:p-6; }
+header.panel { @apply rounded-2xl py-4; }
+h1 { @apply font-bold text-xl sm:text-2xl text-primary; }
+h2 { @apply font-bold text-lg; }
+.brand { @apply text-primary font-bold; }
+.brand b { @apply bg-primary text-surface rounded-lg p-2 mr-2; }
+label { @apply block text-sm font-semibold; }
+input { @apply w-full block font-normal h-11 mt-2 px-3 rounded-lg border border-primary/30; }
+input:focus { @apply outline-2 outline-primary; }
+input[name="password"] { padding-right: 105px; }
+button { @apply text-sm font-semibold cursor-pointer; }
+button:hover { @apply underline; }
+button:disabled { @apply opacity-50; }
+.primary { @apply bg-primary text-surface rounded-lg h-11 px-5; }
+section .primary { @apply bg-accent text-text; }
+.link { @apply text-primary; }
+.danger, #message { @apply text-danger; }
+#message:empty { display: none; }
+.outline-btn, td button { @apply border rounded-lg px-3 py-2; }
+.outline-btn { @apply text-primary px-5; }
+th, td { @apply px-2 py-4 text-left border-b border-primary/15 text-sm; }
+th { @apply bg-bg text-primary; }
+td:first-child { @apply font-semibold; }
+td:last-child { white-space: nowrap; }
+td button + button { margin-left: 8px; }
